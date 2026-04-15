@@ -1,0 +1,107 @@
+.heart-animation-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ring animations */
+.ring { transform-origin: center; }
+.ring-1 { animation: rotate-slow 30s linear infinite; }
+.ring-2 { animation: rotate-slow 20s linear infinite reverse; }
+.ring-3 { animation: rotate-slow 15s linear infinite; }
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); transform-origin: 150px 150px; }
+  to { transform: rotate(360deg); transform-origin: 150px 150px; }
+}
+
+/* Pulse circle */
+.pulse-circle {
+  animation: pulse-anim 2s ease-in-out infinite;
+  transform-origin: 150px 150px;
+}
+
+@keyframes pulse-anim {
+  0%, 100% { r: 75; opacity: 0.3; }
+  50% { r: 82; opacity: 0.6; }
+}
+
+/* Heart body */
+.heart-body {
+  animation: heartbeat-anim 1.4s ease-in-out infinite;
+  transform-origin: 150px 160px;
+}
+
+@keyframes heartbeat-anim {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(198,40,40,0.4)); }
+  15% { transform: scale(1.08); filter: drop-shadow(0 0 16px rgba(198,40,40,0.7)); }
+  30% { transform: scale(1.02); }
+  45% { transform: scale(1.06); filter: drop-shadow(0 0 12px rgba(198,40,40,0.6)); }
+  60% { transform: scale(1); }
+}
+
+/* Vessels */
+.vessel {
+  stroke-dasharray: 100;
+  animation: vessel-flow 3s ease-in-out infinite;
+}
+
+.vessel-1 { animation-delay: 0s; }
+.vessel-2 { animation-delay: 0.3s; }
+.vessel-3 { animation-delay: 0.7s; }
+.vessel-4 { animation-delay: 1s; }
+.vessel-5 { animation-delay: 0.5s; }
+
+@keyframes vessel-flow {
+  0%, 100% { stroke-dashoffset: 0; opacity: 0.4; }
+  50% { stroke-dashoffset: -100; opacity: 0.8; }
+}
+
+/* Blood drops */
+.blood-drop {
+  animation: drop-pulse 2s ease-in-out infinite;
+}
+
+.drop-1 { animation-delay: 0s; }
+.drop-2 { animation-delay: 0.4s; }
+.drop-3 { animation-delay: 0.8s; }
+
+@keyframes drop-pulse {
+  0%, 100% { opacity: 0.2; r: 3; }
+  50% { opacity: 0.6; r: 5; }
+}
+
+/* ECG line */
+.ecg-line {
+  animation: ecgDraw 2.5s ease forwards 0.5s, ecgPulse 3s ease-in-out infinite 3s;
+}
+
+@keyframes ecgDraw {
+  from { stroke-dashoffset: var(--ecg-length, 600); opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 0.9; }
+}
+
+@keyframes ecgPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; filter: drop-shadow(0 0 4px rgba(21,101,192,0.8)); }
+}
+
+/* Particles */
+.particle { animation: particle-float 4s ease-in-out infinite; }
+.p1 { animation-delay: 0s; }
+.p2 { animation-delay: 1s; }
+.p3 { animation-delay: 2s; }
+.p4 { animation-delay: 1.5s; }
+
+@keyframes particle-float {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
+  50% { transform: translateY(-12px) scale(1.3); opacity: 0.8; }
+}
+
+/* Small heart */
+.heart-anim-small .heart-beat-path {
+  animation: heartbeat-anim 1.4s ease-in-out infinite;
+  transform-origin: 40px 40px;
+  filter: drop-shadow(0 0 5px rgba(198,40,40,0.5));
+}

@@ -1,0 +1,415 @@
+/* ===== DISEASES PAGE ===== */
+.diseases-page {
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+/* ----- Hero Section (dark, medical) ----- */
+.diseases-hero {
+  min-height: 70vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #0a1628 0%, #0a1a2f 100%);
+  overflow: hidden;
+}
+
+.hero-bg-dark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 30% 50%, rgba(21, 101, 192, 0.15), transparent);
+}
+
+.diseases-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 140px 0 80px;
+}
+
+.diseases-hero-content {
+  max-width: 750px;
+  color: white;
+}
+
+.diseases-h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #64B5F6, #90CAF9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.diseases-subtitle {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+.diseases-hero-actions {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-emergency {
+  background: linear-gradient(135deg, #c62828, #b71c1c);
+  border: none;
+  color: white;
+  padding: 14px 32px;
+  border-radius: 48px;
+  font-weight: 700;
+  gap: 10px;
+}
+
+.btn-outline-light {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 48px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: white;
+}
+
+/* ----- Emergency Banner ----- */
+.emergency-banner {
+  background: linear-gradient(135deg, #ff6b6b, #c92a2a);
+  padding: 20px 0;
+  position: relative;
+  z-index: 3;
+}
+
+.emergency-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.emergency-icon {
+  background: rgba(255,255,255,0.2);
+  border-radius: 60px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse-warning 1.5s infinite;
+}
+
+@keyframes pulse-warning {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.emergency-text h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.emergency-text p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ----- Diseases Grid (larger cards) ----- */
+.diseases-grid-section {
+  padding: 80px 0;
+}
+
+.diseases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.disease-card {
+  background: var(--card);
+  border-radius: 32px;
+  padding: 32px;
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.disease-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 40px -20px rgba(0, 0, 0, 0.3);
+  border-color: rgba(21, 101, 192, 0.4);
+}
+
+.disease-card-icon {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, rgba(21, 101, 192, 0.12), rgba(21, 101, 192, 0.05));
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  margin-bottom: 24px;
+  transition: all 0.3s;
+}
+
+.disease-card:hover .disease-card-icon {
+  background: var(--blue);
+  color: white;
+  transform: scale(1.02);
+}
+
+.disease-card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.disease-card-desc {
+  font-size: 0.95rem;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.disease-symptoms,
+.disease-risk {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+
+.symptoms-title,
+.risk-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+
+.symptoms-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.symptoms-list li {
+  font-size: 0.85rem;
+  color: var(--text2);
+  padding: 6px 0 6px 20px;
+  position: relative;
+}
+
+.symptoms-list li::before {
+  content: "•";
+  color: var(--blue);
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.risk-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.risk-tag {
+  background: rgba(21, 101, 192, 0.1);
+  padding: 4px 12px;
+  border-radius: 40px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.disease-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--blue);
+  transition: gap 0.2s;
+}
+
+.disease-link:hover {
+  gap: 12px;
+}
+
+/* ----- Risk Factors Section ----- */
+.risk-factors-section {
+  background: var(--bg2);
+  padding: 80px 0;
+}
+
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+  margin-top: 48px;
+}
+
+.risk-card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.risk-card:hover {
+  transform: translateY(-6px);
+  background: var(--card-hover);
+}
+
+.risk-card-icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(21, 101, 192, 0.1);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: var(--blue);
+}
+
+.risk-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.risk-card-desc {
+  font-size: 0.85rem;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+/* ----- Diagnostic Section ----- */
+.diagnostic-section {
+  padding: 100px 0;
+}
+
+.diagnostic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.diagnostic-text h2 {
+  font-size: 2.2rem;
+  margin: 16px 0 20px;
+  color: var(--text);
+}
+
+.diagnostic-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 32px;
+}
+
+.diagnostic-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text2);
+}
+
+.diagnostic-list svg {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.diagnostic-image-placeholder {
+  background: linear-gradient(145deg, var(--bg2), var(--bg3));
+  border-radius: 48px;
+  padding: 60px 40px;
+  text-align: center;
+  border: 1px solid var(--border);
+  color: var(--blue);
+}
+
+.diagnostic-image-placeholder p {
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: var(--text3);
+}
+
+/* ----- CTA for Diseases ----- */
+.diseases-cta {
+  background: linear-gradient(135deg, #0a2b4e, #071a2f);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 1024px) {
+  .diseases-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .diagnostic-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .diagnostic-image {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .diseases-grid {
+    grid-template-columns: 1fr;
+  }
+  .diseases-h1 {
+    font-size: 2rem;
+  }
+  .emergency-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .diseases-hero-actions {
+    flex-direction: column;
+  }
+  .btn-emergency, .btn-outline-light {
+    width: 100%;
+    justify-content: center;
+  }
+  .risk-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .disease-card {
+    padding: 24px;
+  }
+  .disease-card-title {
+    font-size: 1.1rem;
+  }
+}
